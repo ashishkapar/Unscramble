@@ -7,7 +7,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class GameViewModel(): ViewModel(){
-    private val _uiState = MutableStateFlow(GameUiState())
+    private val _uiState: MutableStateFlow<GameUiState> = MutableStateFlow(GameUiState())
+
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
     private lateinit var currentWord : String
@@ -20,7 +21,7 @@ class GameViewModel(): ViewModel(){
         }
         else{
             usedWords.add(currentWord)
-            return currentWord
+            return shuffleCurrentWord(currentWord)
         }
     }
 
